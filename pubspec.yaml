@@ -2,7 +2,7 @@ name: tokenized
 description: >-
   Design tokens for Flutter, exposed as ThemeExtensions and read from the
   BuildContext, e.g. context.tokens.space.s100.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/LeoZPro/tokenized
 issue_tracker: https://github.com/LeoZPro/tokenized/issues
 topics:

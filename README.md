@@ -3,21 +3,26 @@
 Design tokens for Flutter, read straight from the `BuildContext`.
 
 ```dart
-Padding(
+Container(
   padding: EdgeInsets.all(context.tokens.space.s200),
-  child: child,
+  decoration: BoxDecoration(borderRadius: context.tokens.radius.r100),
+  child: Icon(Icons.star, size: context.tokens.size.s300),
 )
 ```
 
-No more magic numbers scattered across your widgets: every spacing comes
-from a single scale, defined once in your theme.
+No more magic numbers scattered across your widgets: every spacing, radius
+and size comes from a single scale, defined once in your theme.
 
 ## Features
 
-- **Spacing scale** from `s25` to `s400`, in steps of 25.
-- **Relative to a base**: `s100` equals the base (8 px by default),
-  `s200` is twice the base, `s50` half of it.
-- **Works out of the box**: a standard scale is used when nothing is
+- **Spacing**: `context.tokens.space`, from `s25` to `s400`.
+- **Border radius**: `context.tokens.radius`, `r50` to `r200` plus `full`,
+  as ready-to-use `BorderRadius` values.
+- **Size**: `context.tokens.size`, from `s50` to `s1600`, for icons, avatars,
+  buttons and touch targets.
+- **Relative to a base**: `100` equals the base (8 px by default), `200` is
+  twice the base, `50` half of it.
+- **Works out of the box**: standard scales are used when nothing is
   configured.
 - **Built on `ThemeExtension`**: per-theme values (light / dark, sub-trees),
   `copyWith` to override single tokens, and smooth `lerp` animations when the
@@ -35,11 +40,9 @@ import 'package:tokenized/tokenized.dart';
 
 ## Usage
 
-### Read a token
+### Read tokens
 
 ```dart
-SizedBox(height: context.tokens.space.s300); // 24
-
 Padding(
   padding: EdgeInsets.symmetric(
     horizontal: context.tokens.space.s200, // 16
@@ -47,47 +50,90 @@ Padding(
   ),
   child: child,
 );
+
+ClipRRect(borderRadius: context.tokens.radius.r150, child: image); // 12
+
+SizedBox.square(dimension: context.tokens.size.s600, child: button); // 48
 ```
 
-### Customize the scale
+### Customize the scales
 
-Register a `TokenizedSpacing` in your theme. Every token is computed from the
-base you pass:
+Register every token family at once, computed from the base you pass:
 
 ```dart
 MaterialApp(
   theme: ThemeData(
-    extensions: [TokenizedSpacing.fromBase(4)], // s100 = 4
+    extensions: TokenizedTheme.extensions(base: 4), // every 100 token = 4
   ),
 );
 ```
 
-Override individual tokens with `copyWith`:
+Or register families individually, and override single tokens with
+`copyWith`:
 
 ```dart
-TokenizedSpacing.standard.copyWith(s400: 40);
+ThemeData(
+  extensions: [
+    TokenizedSpacing.fromBase(8),
+    TokenizedRadius.standard.copyWith(r200: BorderRadius.circular(20)),
+    TokenizedSize.standard.copyWith(s600: 44),
+  ],
+);
 ```
 
-## Spacing scale
+## Scales
 
-| Token  | Multiplier | Default (base 8) |
-| ------ | ---------- | ---------------- |
-| `s25`  | 0.25 ×     | 2                |
-| `s50`  | 0.5 ×      | 4                |
-| `s75`  | 0.75 ×     | 6                |
-| `s100` | 1 ×        | 8                |
-| `s125` | 1.25 ×     | 10               |
-| `s150` | 1.5 ×      | 12               |
-| `s175` | 1.75 ×     | 14               |
-| `s200` | 2 ×        | 16               |
-| `s225` | 2.25 ×     | 18               |
-| `s250` | 2.5 ×      | 20               |
-| `s275` | 2.75 ×     | 22               |
-| `s300` | 3 ×        | 24               |
-| `s325` | 3.25 ×     | 26               |
-| `s350` | 3.5 ×      | 28               |
-| `s375` | 3.75 ×     | 30               |
-| `s400` | 4 ×        | 32               |
+Default values use a base of 8.
+
+### Spacing — `context.tokens.space`
+
+| Token  | Multiplier | Default |
+| ------ | ---------- | ------- |
+| `s25`  | 0.25 ×     | 2       |
+| `s50`  | 0.5 ×      | 4       |
+| `s75`  | 0.75 ×     | 6       |
+| `s100` | 1 ×        | 8       |
+| `s125` | 1.25 ×     | 10      |
+| `s150` | 1.5 ×      | 12      |
+| `s175` | 1.75 ×     | 14      |
+| `s200` | 2 ×        | 16      |
+| `s225` | 2.25 ×     | 18      |
+| `s250` | 2.5 ×      | 20      |
+| `s275` | 2.75 ×     | 22      |
+| `s300` | 3 ×        | 24      |
+| `s325` | 3.25 ×     | 26      |
+| `s350` | 3.5 ×      | 28      |
+| `s375` | 3.75 ×     | 30      |
+| `s400` | 4 ×        | 32      |
+
+### Border radius — `context.tokens.radius`
+
+| Token  | Multiplier | Default |
+| ------ | ---------- | ------- |
+| `r50`  | 0.5 ×      | 4       |
+| `r100` | 1 ×        | 8       |
+| `r150` | 1.5 ×      | 12      |
+| `r200` | 2 ×        | 16      |
+| `full` | fixed      | 999     |
+
+### Size — `context.tokens.size`
+
+| Token   | Multiplier | Default | Typical use              |
+| ------- | ---------- | ------- | ------------------------ |
+| `s50`   | 0.5 ×      | 4       | indicators, badges       |
+| `s100`  | 1 ×        | 8       |                          |
+| `s150`  | 1.5 ×      | 12      | small icon               |
+| `s200`  | 2 ×        | 16      | inline icon              |
+| `s250`  | 2.5 ×      | 20      | icon                     |
+| `s300`  | 3 ×        | 24      | standard Material icon   |
+| `s400`  | 4 ×        | 32      | large icon, small avatar |
+| `s500`  | 5 ×        | 40      | avatar, compact button   |
+| `s600`  | 6 ×        | 48      | minimum touch target     |
+| `s700`  | 7 ×        | 56      | FAB, app bar             |
+| `s800`  | 8 ×        | 64      | medium avatar            |
+| `s1000` | 10 ×       | 80      |                          |
+| `s1200` | 12 ×       | 96      | large avatar             |
+| `s1600` | 16 ×       | 128     | illustration, thumbnail  |
 
 ## Additional information
 
