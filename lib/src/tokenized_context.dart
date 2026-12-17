@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'tokenized_gap.dart';
+import 'tokenized_insets.dart';
 import 'tokenized_radius.dart';
 import 'tokenized_size.dart';
 import 'tokenized_spacing.dart';
@@ -24,6 +26,14 @@ extension type const TokenizedTokens._(BuildContext _context) {
   ///
   /// Falls back to [TokenizedSize.standard].
   TokenizedSize get size => _read(TokenizedSize.standard);
+
+  /// Ready-to-use [EdgeInsets] built from the spacing tokens, e.g.
+  /// `context.tokens.insets.all200` or `context.tokens.insets.h200`.
+  TokenizedInsets get insets => TokenizedInsets(space);
+
+  /// Gaps built from the spacing tokens, to space out the children of a
+  /// [Row], [Column] or [ListView], e.g. `context.tokens.gap.s200`.
+  TokenizedGaps get gap => TokenizedGaps(space);
 
   T _read<T extends ThemeExtension<T>>(T fallback) =>
       Theme.of(_context).extension<T>() ?? fallback;

@@ -4,9 +4,15 @@ Design tokens for Flutter, read straight from the `BuildContext`.
 
 ```dart
 Container(
-  padding: EdgeInsets.all(context.tokens.space.s200),
+  padding: context.tokens.insets.all200,
   decoration: BoxDecoration(borderRadius: context.tokens.radius.r100),
-  child: Icon(Icons.star, size: context.tokens.size.s300),
+  child: Row(
+    children: [
+      Icon(Icons.star, size: context.tokens.size.s300),
+      context.tokens.gap.s100,
+      const Text('tokenized'),
+    ],
+  ),
 )
 ```
 
@@ -20,6 +26,10 @@ and size comes from a single scale, defined once in your theme.
   as ready-to-use `BorderRadius` values.
 - **Size**: `context.tokens.size`, from `s50` to `s1600`, for icons, avatars,
   buttons and touch targets.
+- **Insets**: `context.tokens.insets`, ready-to-use `EdgeInsets` such as
+  `all200`, `h200` (horizontal) and `v200` (vertical).
+- **Gaps**: `context.tokens.gap.s200`, an empty space that follows the
+  direction of its `Row`, `Column` or `ListView`.
 - **Relative to a base**: `100` equals the base (8 px by default), `200` is
   twice the base, `50` half of it.
 - **Works out of the box**: standard scales are used when nothing is
@@ -56,6 +66,49 @@ ClipRRect(borderRadius: context.tokens.radius.r150, child: image); // 12
 SizedBox.square(dimension: context.tokens.size.s600, child: button); // 48
 ```
 
+### Insets
+
+Every spacing token comes as an `EdgeInsets` in three variants: `all`, `h`
+(left and right) and `v` (top and bottom). Combine them with `+`:
+
+```dart
+Padding(padding: context.tokens.insets.all200, child: child); // 16 all around
+
+Padding(
+  padding: context.tokens.insets.h200 + context.tokens.insets.v100,
+  child: child, // 16 left and right, 8 top and bottom
+);
+```
+
+### Gaps
+
+A gap only takes space along the main axis of its parent: its height in a
+`Column`, its width in a `Row`, and the scroll axis in a `ListView`.
+Anywhere else it is a square.
+
+```dart
+Column(
+  children: [
+    title,
+    context.tokens.gap.s100, // 8 px high
+    subtitle,
+    context.tokens.gap.s300, // 24 px high
+    Row(
+      children: [
+        icon,
+        context.tokens.gap.s100, // 8 px wide
+        label,
+      ],
+    ),
+  ],
+);
+```
+
+For the same spacing between every child, prefer the `spacing` parameter of
+`Row` and `Column`: `Column(spacing: context.tokens.space.s200, ...)`.
+
+Need a size outside the scale? Use `TokenizedGap(10)` directly.
+
 ### Customize the scales
 
 Register every token family at once, computed from the base you pass:
@@ -83,7 +136,7 @@ ThemeData(
 
 ## Scales
 
-Default values use a base of 8.
+Default values use a base of 8. Insets and gaps use the spacing scale.
 
 ### Spacing — `context.tokens.space`
 

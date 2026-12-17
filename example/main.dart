@@ -28,19 +28,22 @@ class ExamplePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final space = context.tokens.space;
-    final radius = context.tokens.radius;
-    final size = context.tokens.size;
+    final tokens = context.tokens;
+    final space = tokens.space;
+    final radius = tokens.radius;
+    final size = tokens.size;
+    final gap = tokens.gap;
+    final insets = tokens.insets;
     final colors = Theme.of(context).colorScheme;
     final titleStyle = Theme.of(context).textTheme.titleLarge;
 
     return Scaffold(
       appBar: AppBar(title: const Text('tokenized')),
       body: ListView(
-        padding: EdgeInsets.all(space.s200),
+        padding: insets.all200,
         children: [
           Text('Spacing', style: titleStyle),
-          SizedBox(height: space.s100),
+          gap.s100,
           for (final (name, value) in [
             ('s50', space.s50),
             ('s100', space.s100),
@@ -57,14 +60,14 @@ class ExamplePage extends StatelessWidget {
                     height: size.s200,
                     color: colors.primary,
                   ),
-                  SizedBox(width: space.s100),
+                  gap.s100,
                   Text('${value.toStringAsFixed(0)} px'),
                 ],
               ),
             ),
-          SizedBox(height: space.s300),
+          gap.s300,
           Text('Radius', style: titleStyle),
-          SizedBox(height: space.s100),
+          gap.s100,
           Wrap(
             spacing: space.s200,
             runSpacing: space.s200,
@@ -88,9 +91,9 @@ class ExamplePage extends StatelessWidget {
                 ),
             ],
           ),
-          SizedBox(height: space.s300),
+          gap.s300,
           Text('Size', style: titleStyle),
-          SizedBox(height: space.s100),
+          gap.s100,
           Wrap(
             spacing: space.s200,
             crossAxisAlignment: WrapCrossAlignment.end,
@@ -99,6 +102,28 @@ class ExamplePage extends StatelessWidget {
                 Icon(Icons.star, size: value, color: colors.primary),
               CircleAvatar(radius: size.s800 / 2, child: const Text('s800')),
             ],
+          ),
+          gap.s300,
+          Text('Insets & gaps', style: titleStyle),
+          gap.s100,
+          Container(
+            padding: insets.h200 + insets.v150,
+            decoration: BoxDecoration(
+              color: colors.secondaryContainer,
+              borderRadius: radius.r150,
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.info_outline, size: size.s300),
+                gap.s150,
+                const Expanded(
+                  child: Text(
+                    'Padding: insets.h200 + insets.v150, '
+                    'icon spacing: gap.s150.',
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

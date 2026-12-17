@@ -1,3 +1,13 @@
+## 0.3.0
+
+* Insets: `context.tokens.insets` gives ready-to-use `EdgeInsets` for every
+  spacing token, as `all200`, `h200` (horizontal) and `v200` (vertical).
+  Combine them with `+`.
+* Gaps: `context.tokens.gap.s200` spaces out the children of a `Row`,
+  `Column` or `ListView`. The gap only takes space along the main axis of its
+  parent (or the scroll axis), and is a square elsewhere.
+* `TokenizedGap` widget, for a gap of any size.
+
 ## 0.2.0
 
 * Border radius tokens: `TokenizedRadius` with `r50`, `r100`, `r150`, `r200`
